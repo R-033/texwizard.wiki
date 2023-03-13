@@ -85,7 +85,7 @@ Suggested rule is that lowest mipmap should be not lower than "8" vertically or 
 | 1024x512 | 7 |
 | 2048x1024 | 8 |
 
-If your graphic editor allows, change mipmap count when save texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
+If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
 Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
 
 10. Add your new textures you listed in `meta.json` file.
