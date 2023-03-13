@@ -138,7 +138,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
     For race barrier textures you need to set next parameters:
 
-    * `SFX_TRACKBARRIERNEONARROW`:
+    `SFX_TRACKBARRIERNEONARROW`:
 
     | Field | Value |
     | ----- | ----- |
@@ -151,7 +151,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
     | ScrollType | TEXSCROLL_SNAP |
     | TileableUV | HORIZONTAL |
 
-    * `SFX_TRACKBARRIERNEONARROW_SOLID`:
+    `SFX_TRACKBARRIERNEONARROW_SOLID`:
 
     | Field | Value |
     | ----- | ----- |
@@ -162,7 +162,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
     | RenderingOrder | 7 |
     | TileableUV | HORIZONTAL |
 
-    * `SFX_TRACKBARRIERLOCK`:
+    `SFX_TRACKBARRIERLOCK`:
 
     | Field | Value |
     | ----- | ----- |
@@ -171,7 +171,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
     | RenderingOrder | 7 |
     | TileableUV | ALL_SIDES |
 
-    * `SFX_TRACKBARRIERNEONLOCKED`:
+    `SFX_TRACKBARRIERNEONLOCKED`:
 
     | Field | Value |
     | ----- | ----- |
