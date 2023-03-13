@@ -67,37 +67,37 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
    99% of the time textures should have mipmaps, so make sure to include those when you save your texture files in graphic editor of your choice.
 
-   Game expects different amount of mipmaps than what typical graphic editor provides. Refer to next table for guide:
+   * Game expects different amount of mipmaps than what typical graphic editor provides.
 
-   Texture's mipmap count depends on the resolution of the texture. Specifically the one which is the lowest vertically or horizontally. Example: 256x256 would make it "256"; 256x128 would make it "128"; 64x512 would make it "64".
+     Texture's mipmap count depends on the resolution of the texture. Specifically the one which is the lowest vertically or horizontally. Example: 256x256 would make it "256"; 256x128 would make it "128"; 64x512 would make it "64".
 
-   Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
+     Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
 
-   | Texture resolution | Mipmap count |
-   | -------------------|------------- |
-   | 8x8 | 1 |
-   | 16x16 | 2 |
-   | 32x32 | 3 |
-   | 64x64 | 4 |
-   | 128x128 | 5 |
-   | 256x256 | 6 |
-   | 512x512 | 7 |
-   | 1024x1024 | 8 |
+     | Texture resolution | Mipmap count |
+     | -------------------|------------- |
+     | 8x8 | 1 |
+     | 16x16 | 2 |
+     | 32x32 | 3 |
+     | 64x64 | 4 |
+     | 128x128 | 5 |
+     | 256x256 | 6 |
+     | 512x512 | 7 |
+     | 1024x1024 | 8 |
 
-   | Texture resolution | Mipmap count |
-   | -------------------|------------- |
-   | 16x8 | 1 |
-   | 32x16 | 2 |
-   | 64x32 | 3 |
-   | 128x64 | 4 |
-   | 256x128 | 5 |
-   | 512x256 | 6 |
-   | 1024x512 | 7 |
-   | 2048x1024 | 8 |
+     | Texture resolution | Mipmap count |
+     | -------------------|------------- |
+     | 16x8 | 1 |
+     | 32x16 | 2 |
+     | 64x32 | 3 |
+     | 128x64 | 4 |
+     | 256x128 | 5 |
+     | 512x256 | 6 |
+     | 1024x512 | 7 |
+     | 2048x1024 | 8 |
 
-   If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
+     If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
 
-   Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
+     Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
 
 10. Add your new textures you listed in `meta.json` file.
 
