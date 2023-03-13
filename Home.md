@@ -57,11 +57,11 @@ Note 2: It's recommended to keep the name short.
 
 9. Before the next step, you should prepare your textures, since game expects them in a specific form.
 
-9.1. For textures with alpha channel it's recommended to use DXT5 / DXTC5 format. For textures without alpha channel: DXT1 / DXTC1 format. And for textures with or without alpha channel and in lossless (aka no compression artifacts) form you should used RGBA / 32BIT format.
+* For textures with alpha channel it's recommended to use DXT5 / DXTC5 format. For textures without alpha channel: DXT1 / DXTC1 format. And for textures with or without alpha channel and in lossless (aka no compression artifacts) form you should used RGBA / 32BIT format.
 
-9.2. 99% of the time textures should have mipmaps, so make sure to include those when you save your texture files in graphic editor of your choice.
+* 99% of the time textures should have mipmaps, so make sure to include those when you save your texture files in graphic editor of your choice.
 
-9.3. Game expects different amount of mipmaps than what typical graphic editor provides. Refer to next table for guide:
+* Game expects different amount of mipmaps than what typical graphic editor provides. Refer to next table for guide:
 
 Texture's mipmap count depends on the resolution of the texture. Specifically the one which is the lowest vertically or horizontally. Example: 256x256 would make it "256"; 256x128 would make it "128"; 64x512 would make it "64".
 Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
