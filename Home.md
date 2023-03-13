@@ -46,7 +46,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
    - If you have multiple textures, put comma at the end of each set, except for the last one.
 
-5. Open Binary tool (launch as Administrator), choose Modder mode (big icon on the right). Create launcher with MostWanted mode and set path to your root game folder.
+5. Open Binary tool (launch as Administrator), choose Modder mode (big icon on the right). Create launcher and set path to your root game folder.
 
 6. Open launcher .end file you created with a text editor of your choice. In the brackets after `Files` there's a list of files that will be loaded when you open launcher in the program.
 
