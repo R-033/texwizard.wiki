@@ -38,7 +38,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
      "textures":
      [
        [ "LICENSEPLATE", "MYLICENSEPLATE" ],
-          [ "MW_LOGO", "COOL_LOGO" ],
+       [ "MW_LOGO", "COOL_LOGO" ],
        [ "HEADLIGHTOUTER", "HEADLIGHTNEW" ]
      ]
    }
