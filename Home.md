@@ -33,8 +33,6 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
 4. List texture you want to replace in the first quote, and then the name of your texture in the second.
 
-   - If you have multiple textures, put comma at the end of each set, except for the last one.
-
    ```JSON
    {
      "textures":
@@ -45,6 +43,8 @@ The following tutorial was written by elaymm4, who used this script for mods lik
      ]
    }
    ```
+
+   - If you have multiple textures, put comma at the end of each set, except for the last one.
 
 5. Open Binary tool (launch as Administrator), choose Modder mode (big icon on the right). Create launcher with MostWanted mode and set path to your root game folder.
 
