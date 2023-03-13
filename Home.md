@@ -73,27 +73,27 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
    Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
 
-| Texture resolution | Mipmap count |
-| -------------------|------------- |
-| 8x8 | 1 |
-| 16x16 | 2 |
-| 32x32 | 3 |
-| 64x64 | 4 |
-| 128x128 | 5 |
-| 256x256 | 6 |
-| 512x512 | 7 |
-| 1024x1024 | 8 |
+   | Texture resolution | Mipmap count |
+   | -------------------|------------- |
+   | 8x8 | 1 |
+   | 16x16 | 2 |
+   | 32x32 | 3 |
+   | 64x64 | 4 |
+   | 128x128 | 5 |
+   | 256x256 | 6 |
+   | 512x512 | 7 |
+   | 1024x1024 | 8 |
 
-| Texture resolution | Mipmap count |
-| -------------------|------------- |
-| 16x8 | 1 |
-| 32x16 | 2 |
-| 64x32 | 3 |
-| 128x64 | 4 |
-| 256x128 | 5 |
-| 512x256 | 6 |
-| 1024x512 | 7 |
-| 2048x1024 | 8 |
+   | Texture resolution | Mipmap count |
+   | -------------------|------------- |
+   | 16x8 | 1 |
+   | 32x16 | 2 |
+   | 64x32 | 3 |
+   | 128x64 | 4 |
+   | 256x128 | 5 |
+   | 512x256 | 6 |
+   | 1024x512 | 7 |
+   | 2048x1024 | 8 |
 
    If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
 
@@ -105,80 +105,80 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
    Most of the time you should set these parameters:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_SRCCOPY |
-| RenderingOrder | 0 |
-| TileableUV | ALL_SIDES |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_SRCCOPY |
+   | RenderingOrder | 0 |
+   | TileableUV | ALL_SIDES |
 
    For decal textures like graffiti you need to set next parameters:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_BLEND |
-| RenderingOrder | 5 |
-| TileableUV | ALL_SIDES |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_BLEND |
+   | RenderingOrder | 5 |
+   | TileableUV | ALL_SIDES |
 
    For textures that are vertically long (like road textures, especially the ones that have merging surfaces, for example "road + grass") sometimes you need to set these parameters:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_SRCCOPY |
-| RenderingOrder | 0 |
-| TileableUV | VERTICAL |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_SRCCOPY |
+   | RenderingOrder | 0 |
+   | TileableUV | VERTICAL |
 
    For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes some other textures with alpha (like `ARC_FERRISWHEEL`, `ARC_WHOUSEBSTRUTSA_WH`) you need to set next parameters:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_SRCCOPY |
-| AlphaUsageType | TEXUSAGE_PUNCHTHRU |
-| RenderingOrder | 0 |
-| TileableUV | ALL_SIDES |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_SRCCOPY |
+   | AlphaUsageType | TEXUSAGE_PUNCHTHRU |
+   | RenderingOrder | 0 |
+   | TileableUV | ALL_SIDES |
 
    For race barrier textures you need to set next parameters:
 
    * `SFX_TRACKBARRIERNEONARROW`:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_ADDATIVE |
-| AlphaApplySort | 1 |
-| ClassKey | 1802318419 |
-| MipmapBiasInt | 76 |
-| RenderingOrder  | 7 |
-| ScrollTimestep | -160 |
-| ScrollType | TEXSCROLL_SNAP |
-| TileableUV | HORIZONTAL |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_ADDATIVE |
+   | AlphaApplySort | 1 |
+   | ClassKey | 1802318419 |
+   | MipmapBiasInt | 76 |
+   | RenderingOrder  | 7 |
+   | ScrollTimestep | -160 |
+   | ScrollType | TEXSCROLL_SNAP |
+   | TileableUV | HORIZONTAL |
 
    * `SFX_TRACKBARRIERNEONARROW_SOLID`:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_BLEND |
-| AlphaApplySort | 1 |
-| Flags | 2 |
-| MipmapBiasInt | 76 |
-| RenderingOrder | 7 |
-| TileableUV | HORIZONTAL |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_BLEND |
+   | AlphaApplySort | 1 |
+   | Flags | 2 |
+   | MipmapBiasInt | 76 |
+   | RenderingOrder | 7 |
+   | TileableUV | HORIZONTAL |
 
    * `SFX_TRACKBARRIERLOCK`:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_ADDATIVE |
-| AlphaApplySort | 1 |
-| RenderingOrder | 7 |
-| TileableUV | ALL_SIDES |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_ADDATIVE |
+   | AlphaApplySort | 1 |
+   | RenderingOrder | 7 |
+   | TileableUV | ALL_SIDES |
 
    * `SFX_TRACKBARRIERNEONLOCKED`:
 
-| Field | Value |
-| ----- | ----- |
-| AlphaBlendType | TEXBLEND_BLEND |
-| AlphaApplySort | 1 |
-| Flags | 2 |
-| RenderingOrder | 7 |
+   | Field | Value |
+   | ----- | ----- |
+   | AlphaBlendType | TEXBLEND_BLEND |
+   | AlphaApplySort | 1 |
+   | Flags | 2 |
+   | RenderingOrder | 7 |
 
 12. Save your changes.
 
