@@ -12,11 +12,11 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
 ## Making a texture pack
 1. Set paths to your texture packs in a separate listing file.
-To modify the list, open the file `scripts\TexWizard.json`. After the brackets, set your path (relative to game root folder) to folders that contain texture package files, in quotes.
 
-Note 1: If you have multiple paths, put comma at the end of each path, except for the last one.
+   To modify the list, open the file `scripts\TexWizard.json`. After the brackets, set your path (relative to game root folder) to folders that contain texture package files, in quotes.
 
-Note 2: Use double slashes `\\` instead of one `\` when specifying a path.
+   - If you have multiple paths, put comma at the end of each path, except for the last one.
+   - Use double slashes `\\` instead of one `\` when specifying a path.
 
 2. Create directory(-ies) you specified in the listing file. Create two empty files inside: `meta.json` and `textures.bin`.
 
@@ -33,7 +33,7 @@ Note 2: Use double slashes `\\` instead of one `\` when specifying a path.
 
 4. List texture you want to replace in the first quote, and then the name of your texture in the second.
 
-Note: If you have multiple textures, put comma at the end of each set, except for the last one. Like this:
+   - If you have multiple textures, put comma at the end of each set, except for the last one.
 
 ```JSON
 {
@@ -50,29 +50,28 @@ Note: If you have multiple textures, put comma at the end of each set, except fo
 
 6. Open launcher .end file you created with a text editor of your choice. In the brackets after `Files` there's a list of files that will be loaded when you open launcher in the program.
 
-Add path to your `textures.bin` file (relative to root game folder) and save the file.
+   Add path to your `textures.bin` file (relative to root game folder) and save the file.
 
-Note: If you have multiple paths, put comma at the end of each path, except for the last one.
+   - If you have multiple paths, put comma at the end of each path, except for the last one.
 
 7. Reload or reopen Binary tool. In the list of loaded files find your `textures.bin` file. Open it and find `TPKBlocks` category. Select it and then click on "Add Node" button above. You will be asked to enter the name, write any.
 
-Note 1: It's recommended to use only latin characters in the name.
-
-Note 2: It's recommended to keep the name short.
+   - It's recommended to use only latin characters in the name.
+   - It's recommended to keep the name short.
 
 8. Open collection you just created. You will be greeted with a new window.
 
 9. Before the next step, you should prepare your textures, since game expects them in a specific form.
 
-For textures with alpha channel it's recommended to use DXT5 / DXTC5 format. For textures without alpha channel: DXT1 / DXTC1 format. And for textures with or without alpha channel and in lossless (aka no compression artifacts) form you should used RGBA / 32BIT format.
+   For textures with alpha channel it's recommended to use DXT5 / DXTC5 format. For textures without alpha channel: DXT1 / DXTC1 format. And for textures with or without alpha channel and in lossless (aka no compression artifacts) form you should used RGBA / 32BIT format.
 
-99% of the time textures should have mipmaps, so make sure to include those when you save your texture files in graphic editor of your choice.
+   99% of the time textures should have mipmaps, so make sure to include those when you save your texture files in graphic editor of your choice.
 
-Game expects different amount of mipmaps than what typical graphic editor provides. Refer to next table for guide:
+   Game expects different amount of mipmaps than what typical graphic editor provides. Refer to next table for guide:
 
-Texture's mipmap count depends on the resolution of the texture. Specifically the one which is the lowest vertically or horizontally. Example: 256x256 would make it "256"; 256x128 would make it "128"; 64x512 would make it "64".
+   Texture's mipmap count depends on the resolution of the texture. Specifically the one which is the lowest vertically or horizontally. Example: 256x256 would make it "256"; 256x128 would make it "128"; 64x512 would make it "64".
 
-Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
+   Suggested rule is that lowest mipmap should be not lower than "8" vertically or horizontally in terms of resolution.
 
 | Texture resolution | Mipmap count |
 | -------------------|------------- |
@@ -96,15 +95,15 @@ Suggested rule is that lowest mipmap should be not lower than "8" vertically or 
 | 1024x512 | 7 |
 | 2048x1024 | 8 |
 
-If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
+   If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
 
-Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
+   Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
 
 10. Add your new textures you listed in `meta.json` file.
 
 11. Change texture settings according to the type of its usage.
 
-Most of the time you should set these parameters:
+   Most of the time you should set these parameters:
 
 | Field | Value |
 | ----- | ----- |
@@ -112,7 +111,7 @@ Most of the time you should set these parameters:
 | RenderingOrder | 0 |
 | TileableUV | ALL_SIDES |
 
-For decal textures like graffiti you need to set next parameters:
+   For decal textures like graffiti you need to set next parameters:
 
 | Field | Value |
 | ----- | ----- |
@@ -120,7 +119,7 @@ For decal textures like graffiti you need to set next parameters:
 | RenderingOrder | 5 |
 | TileableUV | ALL_SIDES |
 
-For textures that are vertically long (like road textures, especially the ones that have merging surfaces, for example "road + grass") sometimes you need to set these parameters:
+   For textures that are vertically long (like road textures, especially the ones that have merging surfaces, for example "road + grass") sometimes you need to set these parameters:
 
 | Field | Value |
 | ----- | ----- |
@@ -128,7 +127,7 @@ For textures that are vertically long (like road textures, especially the ones t
 | RenderingOrder | 0 |
 | TileableUV | VERTICAL |
 
-For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes some other textures with alpha (like `ARC_FERRISWHEEL`, `ARC_WHOUSEBSTRUTSA_WH`) you need to set next parameters:
+   For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes some other textures with alpha (like `ARC_FERRISWHEEL`, `ARC_WHOUSEBSTRUTSA_WH`) you need to set next parameters:
 
 | Field | Value |
 | ----- | ----- |
@@ -137,9 +136,9 @@ For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes
 | RenderingOrder | 0 |
 | TileableUV | ALL_SIDES |
 
-For race barrier textures you need to set next parameters:
+   For race barrier textures you need to set next parameters:
 
-* `SFX_TRACKBARRIERNEONARROW`:
+   * `SFX_TRACKBARRIERNEONARROW`:
 
 | Field | Value |
 | ----- | ----- |
@@ -152,7 +151,7 @@ For race barrier textures you need to set next parameters:
 | ScrollType | TEXSCROLL_SNAP |
 | TileableUV | HORIZONTAL |
 
-* `SFX_TRACKBARRIERNEONARROW_SOLID`:
+   * `SFX_TRACKBARRIERNEONARROW_SOLID`:
 
 | Field | Value |
 | ----- | ----- |
@@ -163,7 +162,7 @@ For race barrier textures you need to set next parameters:
 | RenderingOrder | 7 |
 | TileableUV | HORIZONTAL |
 
-* `SFX_TRACKBARRIERLOCK`:
+   * `SFX_TRACKBARRIERLOCK`:
 
 | Field | Value |
 | ----- | ----- |
@@ -172,7 +171,7 @@ For race barrier textures you need to set next parameters:
 | RenderingOrder | 7 |
 | TileableUV | ALL_SIDES |
 
-* `SFX_TRACKBARRIERNEONLOCKED`:
+   * `SFX_TRACKBARRIERNEONLOCKED`:
 
 | Field | Value |
 | ----- | ----- |
