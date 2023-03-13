@@ -22,29 +22,29 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 
 3. Open `meta.json` file with text editor of your choice. Paste next template and save the file.
 
-```JSON
-{
-  "textures":
-  [
-    [ "", "" ]
-  ]
-}
-```
+   ```JSON
+   {
+     "textures":
+     [
+       [ "", "" ]
+     ]
+   }
+   ```
 
 4. List texture you want to replace in the first quote, and then the name of your texture in the second.
 
    - If you have multiple textures, put comma at the end of each set, except for the last one.
 
-```JSON
-{
-  "textures":
-  [
-    [ "LICENSEPLATE", "MYLICENSEPLATE" ],
-    [ "MW_LOGO", "COOL_LOGO" ],
-    [ "HEADLIGHTOUTER", "HEADLIGHTNEW" ]
-  ]
-}
-```
+   ```JSON
+   {
+     "textures":
+     [
+       [ "LICENSEPLATE", "MYLICENSEPLATE" ],
+          [ "MW_LOGO", "COOL_LOGO" ],
+       [ "HEADLIGHTOUTER", "HEADLIGHTNEW" ]
+     ]
+   }
+   ```
 
 5. Open Binary tool (launch as Administrator), choose Modder mode (big icon on the right). Create launcher with MostWanted mode and set path to your root game folder.
 
@@ -102,83 +102,83 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 10. Add your new textures you listed in `meta.json` file.
 
 11. Change texture settings according to the type of its usage.
+   
+    Most of the time you should set these parameters:
 
-   Most of the time you should set these parameters:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_SRCCOPY |
+    | RenderingOrder | 0 |
+    | TileableUV | ALL_SIDES |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_SRCCOPY |
-   | RenderingOrder | 0 |
-   | TileableUV | ALL_SIDES |
+    For decal textures like graffiti you need to set next parameters:
 
-   For decal textures like graffiti you need to set next parameters:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_BLEND |
+    | RenderingOrder | 5 |
+    | TileableUV | ALL_SIDES |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_BLEND |
-   | RenderingOrder | 5 |
-   | TileableUV | ALL_SIDES |
+    For textures that are vertically long (like road textures, especially the ones that have merging surfaces, for example "road + grass") sometimes you need to set these parameters:
 
-   For textures that are vertically long (like road textures, especially the ones that have merging surfaces, for example "road + grass") sometimes you need to set these parameters:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_SRCCOPY |
+    | RenderingOrder | 0 |
+    | TileableUV | VERTICAL |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_SRCCOPY |
-   | RenderingOrder | 0 |
-   | TileableUV | VERTICAL |
+    For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes some other textures with alpha (like `ARC_FERRISWHEEL`, `ARC_WHOUSEBSTRUTSA_WH`) you need to set next parameters:
 
-   For organic (with `ORG_` in the name) textures like tree / leaves, and sometimes some other textures with alpha (like `ARC_FERRISWHEEL`, `ARC_WHOUSEBSTRUTSA_WH`) you need to set next parameters:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_SRCCOPY |
+    | AlphaUsageType | TEXUSAGE_PUNCHTHRU |
+    | RenderingOrder | 0 |
+    | TileableUV | ALL_SIDES |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_SRCCOPY |
-   | AlphaUsageType | TEXUSAGE_PUNCHTHRU |
-   | RenderingOrder | 0 |
-   | TileableUV | ALL_SIDES |
+    For race barrier textures you need to set next parameters:
 
-   For race barrier textures you need to set next parameters:
+    * `SFX_TRACKBARRIERNEONARROW`:
 
-   * `SFX_TRACKBARRIERNEONARROW`:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_ADDATIVE |
+    | AlphaApplySort | 1 |
+    | ClassKey | 1802318419 |
+    | MipmapBiasInt | 76 |
+    | RenderingOrder  | 7 |
+    | ScrollTimestep | -160 |
+    | ScrollType | TEXSCROLL_SNAP |
+    | TileableUV | HORIZONTAL |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_ADDATIVE |
-   | AlphaApplySort | 1 |
-   | ClassKey | 1802318419 |
-   | MipmapBiasInt | 76 |
-   | RenderingOrder  | 7 |
-   | ScrollTimestep | -160 |
-   | ScrollType | TEXSCROLL_SNAP |
-   | TileableUV | HORIZONTAL |
+    * `SFX_TRACKBARRIERNEONARROW_SOLID`:
 
-   * `SFX_TRACKBARRIERNEONARROW_SOLID`:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_BLEND |
+    | AlphaApplySort | 1 |
+    | Flags | 2 |
+    | MipmapBiasInt | 76 |
+    | RenderingOrder | 7 |
+    | TileableUV | HORIZONTAL |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_BLEND |
-   | AlphaApplySort | 1 |
-   | Flags | 2 |
-   | MipmapBiasInt | 76 |
-   | RenderingOrder | 7 |
-   | TileableUV | HORIZONTAL |
+    * `SFX_TRACKBARRIERLOCK`:
 
-   * `SFX_TRACKBARRIERLOCK`:
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_ADDATIVE |
+    | AlphaApplySort | 1 |
+    | RenderingOrder | 7 |
+    | TileableUV | ALL_SIDES |
 
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_ADDATIVE |
-   | AlphaApplySort | 1 |
-   | RenderingOrder | 7 |
-   | TileableUV | ALL_SIDES |
+    * `SFX_TRACKBARRIERNEONLOCKED`:
 
-   * `SFX_TRACKBARRIERNEONLOCKED`:
-
-   | Field | Value |
-   | ----- | ----- |
-   | AlphaBlendType | TEXBLEND_BLEND |
-   | AlphaApplySort | 1 |
-   | Flags | 2 |
-   | RenderingOrder | 7 |
+    | Field | Value |
+    | ----- | ----- |
+    | AlphaBlendType | TEXBLEND_BLEND |
+    | AlphaApplySort | 1 |
+    | Flags | 2 |
+    | RenderingOrder | 7 |
 
 12. Save your changes.
 
