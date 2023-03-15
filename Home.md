@@ -45,7 +45,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
    ```
 
    - If you have multiple textures, put comma at the end of each set, except for the last one.
-   - If you don't know the real name of the texture you can use hashes.
+   - If you don't know the real name of the texture, you can use hash.
 
 5. Open Binary tool (launch as Administrator), choose Modder mode (big icon on the right). Create launcher and set path to your root game folder.
 
