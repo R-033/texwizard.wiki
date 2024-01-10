@@ -1,6 +1,6 @@
 Welcome to the TexWizard wiki. Here you can read how to use this script correctly.
 
-The following tutorial was written by elaymm4, who used this script for mods like [Beta Visuals Mod](https://nfsmods.xyz/mod/1689).
+The following tutorial was written by elaymm4. He used this script for multiple mods, including [Beta Visuals Mod](https://nfsmods.xyz/mod/1689).
 
 # Usage
 
@@ -8,7 +8,7 @@ The following tutorial was written by elaymm4, who used this script for mods lik
 * Binary tool (Version 2.8.3 or higher) (You can join Binary's discord server to read guides on how to use it. This tutorial will only briefly detail some of the workflow aspects of it)
 * Text editor of your choice (recommended: AkelPad, Notepad++)
 * Graphic editor of your choice that is capable of editing and saving dds files (recommended: Paint.NET, Photoshop)
-* HEX editor of your choice (recommended: HxD)
+* Python / HEX editor of your choice (recommended: HxD)
 
 ## Making a texture pack
 1. Set paths to your texture packs in a separate listing file.
@@ -96,15 +96,52 @@ The following tutorial was written by elaymm4, who used this script for mods lik
      | 1024x512 | 7 |
      | 2048x1024 | 8 |
 
-     If your graphic editor allows, change mipmap count when saving texture file. Otherwise you will have to manually hex-edit files to change mipmap count (it's a very harsh solution, but it works).
+     If your graphic editor allows, change the mipmap count when saving texture file. You can use this Python script to set correct amount of mipmaps for your textures:
 
-     Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change value to one you need. Save the file.
+     ```py
+     import os
+     import math
+     import struct
+     
+     def get_mipmap_count(width, height):
+         lowest_res = min(width, height)
+         if not (lowest_res & (lowest_res - 1) == 0):
+             return 1
+         return int(math.floor(math.log(lowest_res, 2))) - 2
+     
+     directory_path = input("Enter directory to work with: ")
+     
+     for root, dirs, files in os.walk(directory_path):
+         for file in files:
+             if file.endswith(".dds"):
+                 file_path = os.path.join(root, file)
+                 with open(file_path, "rb+") as f:
+                     file_bytes = bytearray(f.read())
+                     height = struct.unpack("<I", file_bytes[12:16])[0]
+                     width = struct.unpack("<I", file_bytes[16:20])[0]
+                     mipmap_count = get_mipmap_count(width, height)
+                     file_bytes[28:32] = mipmap_count.to_bytes(4, byteorder='little')
+                     f.seek(0)
+                     f.write(file_bytes)
+     
+                     print(f"Changed mipmap count to {mipmap_count} for {file_path}")
+     ```
 
-10. Add your new textures you listed in `meta.json` file.
+     Alternatively, you can change amount of mipmaps manually with a HEX editor. Open your texture file in HEX editor of your choice. Go to `0x1C` offset. Mipmap count value is 4 bytes long (but only first one is used), and is presented in integer format. Change the value to one you need. Save the file.
+
+10. Add your new textures you listed into `meta.json` file.
 
 11. Change texture settings according to the type of its usage.
+
+    Explanations for some of the texture settings:
+
+    - **AlphaBlendType** - Acts sort of like layer blending in your graphic editor. If your texture doesn't have any visible transparency / alpha set it to `TEXBLEND_SRCCOPY`. Other cases will be mentioned later.
+    - **AlphaUsageType** - Determines how soft or sharp alpha will be. For textures like tree it's a must to set it to punch through type, because otherwise you will have rendering order problems (tree textures will show up after the walls that supposed to cover them, etc).
+    - **Flags** - Some extra flags that can be set. Not much is known, but one of them is important. Flag with value `3` will enable backface rendering (google if you don't understand what that is). Not recommended to enable it for every texture, as it might hurt performance, although that's just a logical guess.
+    - **RenderingOrder** - 90% of the cases you want it to be set to `0`. Otherwise your texture won't cast shadows or receive any from other objects. There are exclusions however, they will be mentioned later.
+TileableUV - Will your texture repeat (tile) or not, and on what axis it will be repeated (X = horizaontal or Y = vertical or both). Setting incorrect value might result in strange "stretching" glitch, it really depends on what object it's used on.
    
-    Most of the time you should set these parameters:
+    Most of the time you should set parameters like this:
 
     | Field | Value |
     | ----- | ----- |
