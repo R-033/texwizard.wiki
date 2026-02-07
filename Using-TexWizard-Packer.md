@@ -2,14 +2,14 @@
 * [TexWizard Packer tool](https://github.com/R-033/texwizardpacker/releases)
 
 ## Preparations
-1. Launch TexWizard Packer as admin and specify your game type and game directory at the top of the window.
+1. Launch TexWizard Packer as admin and specify your game type and game directory at the top of the window. **Make sure the game type is picked correctly.**
 2. If it says that TexWizard is not installed, download it from [releases](https://github.com/R-033/texwizard/releases) and place it into `scripts` folder in the game directory.
 
 ## Making a texture pack
 The first step can also be followed for installing an existing texture pack.
 1. If you specified a correct game directory and installed TexWizard, the button "Add / Create New..." should now be active. Press on it and choose a folder that will contain (or already contains) a texture pack.
 2. The button "Open Pack" should now be active. Press on it to launch the editor.
-3. You should see a window that has a list of entries on the left side. One of the is "TPKBlocks". Right click it and select "Add Node", type any valid name and press "OK".
+3. You should see a window that has a list of entries on the left side. Right click on "TPKBlocks" and select "Add Node", type any valid name and press "OK".
 4. An entry with your name should appear in the list under "TPKBlocks". Double click it to open Texture Editor window.
 5. At the top-right of the new window select "Textures" -> "Add/Update Textures" and pick .dds texture files that want to add. They need to be named correctly (the same as the original textures that you want to replace). Using hashes for the names is also allowed.
    * You can also use "Textures" -> "Add/Update From Folder" to recursively import all .dds textures from a directory (make sure that there are no duplicates in subfolders).
