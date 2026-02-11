@@ -4,6 +4,7 @@
 ## Preparations
 1. Launch TexWizard Packer as admin and specify your game type and game directory at the top of the window. **Double-check that the game type is picked correctly.**
 2. If it says that TexWizard is not installed, download it from [releases](https://github.com/R-033/texwizard/releases) and place it into `scripts` folder in the game directory.
+   * If your goal is to simply browse the files, this step is not necessary. Just switch to "Files" tab and pick a file to load. Keep in mind that this mode does not generate meta.json files.
 
 ## Making a texture pack
 The first step can also be followed for installing an existing texture pack.
