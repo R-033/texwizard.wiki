@@ -28,4 +28,4 @@ Your texture pack is done!
 
 If you want to update textures in your texture pack, you can repeat steps 5-8 - overwriting textures does not lead to errors or duplicates. In fact, "Source file" will be correctly filled if you've already specified it before for this texture, and you can even import textures from multiple source files in one pass - it will correctly autodetect them.
 
-Use fields at the top of the right side of the window to manually change "Original name" and "Source file" after the import. Use "Apply" button to manually copy the parameters. This also works when multiple textures are selected.
+You can use fields at the top of the right side of the window to modify "Original name" and "Source file". Use "Apply" button to manually copy the parameters from the original file. This also works with multiple textures selected.
