@@ -9,6 +9,7 @@
 The first step can also be followed for installing an existing texture pack.
 1. If you specified a correct game directory and installed TexWizard, the button "Add / Create New..." should now be active. Press on it and choose a folder that will contain (or already contains) a texture pack.
 2. The button "Open Pack" should now be active. Press on it to launch the editor.
+   * "Up" and "Down" buttons let you rearrange the load order of installed texture packs. Texture packs that are lower on the list will be loaded last, meaning they will have higher priority if multiple packs are trying to replace the same texture.
 3. You should see a window that has a list of entries on the left side. Right click on "TPKBlocks" and select "Add Node", type any valid name and press "OK".
 4. An entry with your name should appear in the list under "TPKBlocks". Double click it to open Texture Editor window.
 5. At the top-right of the new window select "Textures" -> "Add/Update Textures" and pick .dds texture files that want to add. They need to be named correctly (the same as the original textures that you want to replace). Using hashes for the names is also allowed.
