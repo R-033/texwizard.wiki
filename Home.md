@@ -7,4 +7,4 @@ Welcome to the TexWizard wiki. Here you can read how to use this script correctl
 
 # For Pack Creators
 
-Please use pages on the right side to choose the preferred workflow. Using [TexWizard Packer](https://github.com/R-033/texwizardpacker/releases) tool is recommended.
+Please use pages on the right side to choose the preferred workflow. TexWizard Packer workflow is highly recommended.
