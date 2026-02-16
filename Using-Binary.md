@@ -1,4 +1,4 @@
-### Using Binary is **not recommended**. This is an old way of doing it. For a modern way of creating texture packs, please use [TexWizard Packer](https://github.com/R-033/TexWizardPacker/releases). You can find a page for TexWizard Packer usage on the right.
+### Using Binary is **not recommended**. This is an old way of doing it. For a modern way of creating texture packs, please use TexWizard Packer. You can find a page for TexWizard Packer usage on the right.
 
 The following tutorial was written by elaymm4. He used this script for multiple mods, including [Beta Visuals Mod](https://nfsmods.xyz/mod/1689).
 
