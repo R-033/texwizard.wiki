@@ -2,8 +2,8 @@ Welcome to the TexWizard wiki. Here you can read how to use this script correctl
 
 # For Users
 
-1. Download TexWizard from [releases](https://github.com/R-033/texwizard/releases) page. Install it like other .asi scripts by placing it into `scripts` folder in the game directory.
-2. Congratulations! TexWizard is now installed. You can manage installed texture packs in TexWizard.json file. Just add relative paths to their folders in the list (their order will determine the importance - the lower in the list the more important it is).
+1. Download TexWizard from [releases](https://github.com/R-033/texwizard/releases) page and copy "scripts" and "TexturePacks" folder to your game directory.
+2. Congratulations! TexWizard is now installed. You can install texture packs by copying them into "TexturePacks" folder. If you wish for them to be stored in a different directory, you can specify it in TexWizard.json file. Just add relative paths to their folders in the "packs" list (their order will determine the importance - the lower in the list the more important it is).
 
 # For Pack Creators
 
